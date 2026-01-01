@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roubo de Mangas 3D</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #000; touch-action: none; }
+        
+        /* HUD Superior */
+        #hud { position: absolute; top: 20px; left: 20px; color: white; pointer-events: none; }
+        .score-box { background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 15px; border: 2px solid #44ff44; }
+
+        /* Area do Joystick */
+        #joystick-zone { position: absolute; bottom: 40px; left: 40px; width: 150px; height: 150px; }
+
+        /* Botões de Ação */
+        .controls-right { position: absolute; bottom: 40px; right: 40px; display: flex; flex-direction: column; gap: 20px; }
+        .action-btn { 
+            width: 80px; height: 80px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.6);
+            color: white; font-weight: bold; font-size: 14px; display: flex; align-items: center; 
+            justify-content: center; text-shadow: 1px 1px 2px #000; active: transform: scale(0.9);
+        }
+        #btn-grab { background: radial-gradient(circle, #ffcc00, #ff8800); box-shadow: 0 0 15px #ffcc00; }
+        #btn-run { background: radial-gradient(circle, #ff4444, #990000); width: 60px; height: 60px; align-self: flex-end; }
+
+        /* Alerta de Manga Coletada */
+        #manga-popup { 
+            position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center; display: none; pointer-events: none; animation: bounce 0.5s infinite alternate;
+        }
+        @keyframes bounce { from { margin-top: 0; } to { margin-top: -10px; } }
+        #manga-name { font-size: 32px; font-weight: bold; margin: 0; }
+        #manga-rarity { font-size: 18px; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div id="hud">
+        <div class="score-box">
+            <span>Mangas: </span><span id="manga-count">0</span>
+        </div>
+    </div>
+
+    <div id="manga-popup">
+        <p id="manga-rarity"></p>
+        <h2 id="manga-name"></h2>
+    </div>
+
+    <div id="joystick-zone"></div>
+
+    <div class="controls-right">
+        <div id="btn-run" class="action-btn">CORRER</div>
+        <div id="btn-grab" class="action-btn">PEGAR</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+    <script type="importmap">
+        { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
